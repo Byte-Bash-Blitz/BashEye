@@ -39,6 +39,11 @@ class GatheringService {
             const kind = this.channelKind(message);
             if (!kind) return;
 
+            // Ignore normal chat: only react to messages that look like an update (a field label) or carry an image
+            const looksLikeUpdate = /clan[\s_-]*date\s*[:=]|description\s*[:=]|attendance\s*[:=]|timing\s*[:=]/i.test(message.content || '') ||
+                message.attachments.some(a => a.contentType && a.contentType.startsWith('image/'));
+            if (!looksLikeUpdate) return;
+
             let member = message.member;
             if (!member && message.guild) member = await message.guild.members.fetch(message.author.id).catch(() => null);
             if (!member) return;
@@ -146,8 +151,14 @@ class GatheringService {
             }
         } catch (err) {
             console.error('❌ Gathering handler error:', err);
-            await this.reply(message, '❌ Something went wrong processing this update. Nothing was lost — try again or ping an admin.');
+            await this.reply(message, '❌ Something went wrong processing this update. Nothing was lost — try again or ping an admin.' + this.debugHint(message, err));
         }
+    }
+
+    /** In the cg-test channel only: show the real error so problems can be fixed fast. */
+    debugHint(message, err) {
+        if (this.channelKind(message) !== 'test') return '';
+        return `\nDebug (cg-test only): ${String((err && (err.message || err.code)) || err).slice(0, 300)}`;
     }
 
     /** header + one bullet per name, split into several messages when long */
