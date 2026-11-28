@@ -4,6 +4,8 @@ module.exports = {
     testChannelId: process.env.GATHERING_TEST_CHANNEL_ID || '1571862305942274129',        // cg-test (organizer role posts here)
     cbRoleId: process.env.CAPTAIN_BASH_ROLE_ID || '',                                     // falls back to role name below
     cbRoleName: 'captain-bash',
+    testRoleIds: (process.env.GATHERING_TEST_ROLE_IDS || '').split(',').map(s => s.trim()).filter(Boolean),
+    testRoleNames: (process.env.GATHERING_TEST_ROLE_NAMES || 'it team').split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
     dryRun: String(process.env.GATHERING_DRY_RUN || '').toLowerCase() === 'true',         // validate only: no claim, no points
     pointsEach: 3,       // every current member of the clan gets this
     minWords: 100,       // description
