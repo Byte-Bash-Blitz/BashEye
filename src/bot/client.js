@@ -78,6 +78,9 @@ class DiscordClient {
             }
         });
 
+        // Clan gathering points (clan-gathering-updates / cg-test posts)
+        require('../gathering').attach(this.client);
+
         // Handle slash command and button interactions
         this.client.on('interactionCreate', async (interaction) => {
             try {

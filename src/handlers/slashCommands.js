@@ -11,6 +11,7 @@ class SlashCommandHandler {
     constructor() {
         this.commands = new Map();
         this.setupCommands();
+        this.commands.set('gathering', require('../gathering/commands'));
     }
 
     setupCommands() {
