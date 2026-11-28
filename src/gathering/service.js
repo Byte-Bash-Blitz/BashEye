@@ -44,7 +44,15 @@ class GatheringService {
             if (!member) return;
 
             // Who may trigger: organizer in cg-test, CB in clan-gathering-updates. Everyone else is ignored silently.
-            if (kind === 'test' ? !this.isOrganizer(member) : !this.isCB(member)) return;
+                        if (kind === 'test' ? !this.isOrganizer(member) : !this.isCB(member)) {
+                // Tell people who tried to post a gathering update without the right role (normal chatter stays ignored)
+                if (!isEdit && /clan[\s_-]*date\s*[:：=]/i.test(message.content || '')) {
+                    await this.reply(message, kind === 'test'
+                        ? '❌ **Role not match** — only the organizer or IT team role can post gathering updates in this channel. No points given.'
+                        : '❌ **Role not match** — only the Captain Bash (captain-bash) of the clan can post gathering updates in this channel. No points given.');
+                }
+                return;
+            }
 
             const errors = [];
 
