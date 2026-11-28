@@ -140,8 +140,8 @@ class GatheringService {
             try { await message.react('✅'); } catch (_) {}
 
             if (awarded.length) {
-                await this.replyChunks(message,
-                    `✅ **Point marked:** ${cfg.pointsEach} points given to each member of ${clan.name} (${parsed.key})`, awarded);
+                await this.reply(message,
+                    `✅ **Points Marked**\n${cfg.pointsEach} points successfully marked for ${clan.name}.\n${parsed.key}`);
             } else {
                 await this.reply(message, `ℹ️ Everyone in ${clan.name} already had points for ${parsed.key}. No new points given.`);
             }
