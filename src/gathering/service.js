@@ -29,8 +29,9 @@ class GatheringService {
             (cfg.cbRoleId && r.id === cfg.cbRoleId) || r.name.toLowerCase() === cfg.cbRoleName);
     }
 
-    isOrganizer(member) {
-        return member.roles.cache.has(oldConfig.discord.organizerRoleId);
+        isOrganizer(member) {
+        return member.roles.cache.has(oldConfig.discord.organizerRoleId) ||
+            member.roles.cache.some(r => cfg.testRoleIds.includes(r.id) || cfg.testRoleNames.includes(r.name.toLowerCase()));
     }
 
     async handle(message, { isEdit = false } = {}) {
